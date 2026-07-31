@@ -1,16 +1,12 @@
-print("================================")
-print("      Welcome to BioVest!       ")
-print("================================")
+# database/companies.py
 
-# ==========================
-# COMPANY DATABASE
-# ==========================
-companies = {
+COMPANIES = {
     "moderna": {
+        "id": 1,
         "name": "Moderna",
         "ticker": "MRNA",
         "industry": "Biotechnology",
-        "market_cap": "$22.75 Billion",
+        "market_cap": 22_750_000_000,
         "employees": 18000,
         "headquarters": "Cambridge, Massachusetts, USA",
         "founded": 2010,
@@ -20,10 +16,11 @@ companies = {
         "description": "Moderna is a biotechnology company focused on developing medicines and vaccines using messenger RNA (mRNA) technology."
     },
     "pfizer": {
+        "id": 2,
         "name": "Pfizer",
         "ticker": "PFE",
         "industry": "Pharmaceuticals",
-        "market_cap": "$220 Billion",
+        "market_cap": 220_000_000_000,
         "employees": 78000,
         "headquarters": "New York City, New York, USA",
         "founded": 1849,
@@ -33,10 +30,11 @@ companies = {
         "description": "Pfizer is a multinational pharmaceutical corporation that develops and produces medicines and vaccines."
     },
     "johnson & johnson": {
+        "id": 3,
         "name": "Johnson & Johnson",
         "ticker": "JNJ",
         "industry": "Healthcare",
-        "market_cap": "$450 Billion",
+        "market_cap": 450_000_000_000,
         "employees": 135000,
         "headquarters": "New Brunswick, New Jersey, USA",
         "founded": 1886,
@@ -46,10 +44,11 @@ companies = {
         "description": "Johnson & Johnson is a multinational corporation that develops medical devices and pharmaceuticals."
     },
     "gilead sciences": {
+        "id": 4, 
         "name": "Gilead Sciences",
         "ticker": "GILD",
         "industry": "Biotechnology",
-        "market_cap": "$90 Billion",
+        "market_cap": 90_000_000_000,
         "employees": 11000,
         "headquarters": "Foster City, California, USA",
         "founded": 1987,
@@ -59,10 +58,11 @@ companies = {
         "description": "Gilead Sciences is a biopharmaceutical company that discovers and commercializes innovative therapeutics."
     },
     "novavax": {
+        "id": 5,
         "name": "Novavax",
         "ticker": "NVAX",
         "industry": "Biotechnology",
-        "market_cap": "$4 Billion",
+        "market_cap": 4_000_000_000,
         "employees": 1500,
         "headquarters": "Gaithersburg, Maryland, USA",
         "founded": 1987,
@@ -72,10 +72,11 @@ companies = {
         "description": "Novavax is a biotechnology company that focuses on the development of vaccines for infectious diseases."
     },
     "astrazeneca": {
+        "id": 6,
         "name": "AstraZeneca",
         "ticker": "AZN",        
         "industry": "Pharmaceuticals",
-        "market_cap": "$150 Billion",
+        "market_cap": 150_000_000_000,
         "employees": 70000,
         "headquarters": "Cambridge, United Kingdom",
         "founded": 1999,
@@ -85,10 +86,11 @@ companies = {
         "description": "AstraZeneca is a global biopharmaceutical company focusing on prescription medicines."
     },
     "eli lilly": {
+        "id": 7,
         "name": "Eli Lilly and Company",
         "ticker": "LLY", 
         "industry": "Pharmaceuticals",
-        "market_cap": "$600 Billion",
+        "market_cap": 600_000_000_000,
         "employees": 30000,
         "headquarters": "Indianapolis, Indiana, USA",
         "founded": 1876,
@@ -98,53 +100,31 @@ companies = {
         "description": "Eli Lilly develops medicines for diabetes, obesity, oncology, and neuroscience."
     },
     "abbvie": {
+        "id": 8,
         "name": "AbbVie",
         "ticker": "ABBV",
         "industry": "Pharmaceuticals",
-        "market_cap": "$100 Billion",
+        "market_cap": 100_000_000_000,
         "employees": 20000,
         "headquarters": "North Chicago, Illinois, USA",
         "founded": 2013,
-        "ceo": "Richard B. Pifer",
-        "products": ["Humira", "Imbruvica", "Skyla"],
+        "ceo": "Richard A. Gonzalez",
+        "products": ["Humira", "Imbruvica", "Skyrizi"],
         "website": "https://www.abbvie.com/",
         "description": "AbbVie is a global biopharmaceutical company that focuses on developing innovative medicines for serious diseases."
+    },
+    "cipla": {
+        "id": 9,    
+        "name": "Cipla",
+        "ticker": "CIPLA",
+        "industry": "Pharmaceuticals",
+        "market_cap": 10_000_000_000,
+        "employees": 20000,
+        "headquarters": "Mumbai, Maharashtra, India",
+        "founded": 1935,
+        "ceo": "Umang Vohra",
+        "products": ["Insulin", "Antibiotics", "Cardiovascular Drugs"],
+        "website": "https://www.cipla.com/",
+        "description": "Cipla is a multinational pharmaceutical company that develops and manufactures generic and branded medicines."
     }
 }
-
-# Print available companies once at startup
-print("\nAvailable Companies:")
-for key, info in companies.items():
-    print(f"- {info['name']} ({info['ticker']})")
-
-# ==========================
-# MAIN INTERACTIVE LOOP
-# ==========================
-while True:
-    user_input = input("\nEnter company name or ticker (or 'exit' to quit): ").strip().lower()
-
-    if user_input == 'exit':
-        print("\nThank you for using BioVest! Goodbye!")
-        break
-
-    # Look up by key name OR ticker symbol
-    matched_company = None
-    for key, info in companies.items():
-        if user_input == key or user_input == info["ticker"].lower():
-            matched_company = info
-            break
-
-    if matched_company:
-        print(f"\nProfile for {matched_company['name']} ({matched_company['ticker']}):")
-        print(f"Description:  {matched_company['description']}")
-        print(f"Industry:     {matched_company['industry']}")
-        print(f"Market Cap:   {matched_company['market_cap']}")
-        print(f"Employees:    {matched_company['employees']:,}")
-        print(f"Headquarters: {matched_company['headquarters']}")
-        print(f"Founded:      {matched_company['founded']}")
-        print(f"CEO:          {matched_company['ceo']}")
-        print(f"Products:     {', '.join(matched_company['products'])}")
-        print(f"Website:      {matched_company['website']}")
-        print("-" * 40)
-    else:
-        print("Company not found. Please try entering a full name or valid ticker.")
