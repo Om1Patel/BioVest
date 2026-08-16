@@ -13,12 +13,17 @@ def run_amino_acid_lab():
         print("=========================================")
 
         choice = input("\nSelect option (1-4): ").strip()
+
         if choice == "1":
             print("\nEssential (9): Must come from diet (e.g., Leucine, Lysine, Valine).")
             print("Non-Essential (11): Synthesized by the body (e.g., Alanine, Glutamate).")
             input("\nPress ENTER to continue...")
+
         elif choice in {"2", "3"}:
             print("\n[Phase 2 Feature: Database search coming in v0.6]")
             input("\nPress ENTER to continue...")
+
         elif choice == "4":
             break
+        else:
+            print("\n[!] Invalid selection. Enter a number between 1 and 4.")

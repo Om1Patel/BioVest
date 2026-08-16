@@ -1,12 +1,13 @@
 # main.py
-import sys
 import os
+import sys
 
 # Explicitly add the project root directory to Python's search path
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
-# Now import the modules
+# Import external module functions
 from modules.company_search import search_menu
+from modules.genetics import search_engine as run_genetics_lab
 from modules.protein_lab.lab_menu import run_protein_lab
 
 
@@ -19,7 +20,7 @@ def education_center():
         print("1. Company Database (Integrated)")
         print("2. Disease Database (v0.6)")
         print("3. Drug Lookup (v0.6)")
-        print("4. DNA & Protein Tools (v0.7)")
+        print("4. DNA & Biology Tools (Integrated)")
         print("5. Back to Main Menu")
         print("========================================")
 
@@ -27,9 +28,12 @@ def education_center():
 
         if choice == "1":
             search_menu()
-        elif choice in {"2", "3", "4"}:
+        elif choice in {"2", "3"}:
             print("\n[Feature coming in upcoming releases]")
             input("Press Enter to continue...")
+        elif choice == "4":
+            # Connected to modules/genetics.py
+            run_genetics_lab()
         elif choice == "5":
             break
         else:
