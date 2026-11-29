@@ -126,5 +126,33 @@ COMPANIES = {
         "products": ["Insulin", "Antibiotics", "Cardiovascular Drugs"],
         "website": "https://www.cipla.com/",
         "description": "Cipla is a multinational pharmaceutical company that develops and manufactures generic and branded medicines."
+    },
+    "crispr therapeutics": {
+        "id": 10,
+        "name": "CRISPR Therapeutics",
+        "ticker": "CRSP",
+        "industry": "Biotechnology",
+        "market_cap": 2_000_000_000,
+        "employees": 1500,
+        "headquarters": "Boston, Massachusetts, USA",
+        "founded": 2013,
+        "ceo": "Dr. David Fajardo",
+        "products": ["Casgevy (Exagamglogene autotemcel)"],
+        "website": "https://www.crisprtherapeutics.com/",
+        "description": "CRISPR Therapeutics is a biotechnology company that develops gene therapies using CRISPR/Cas9 technology."
+    },
+    "Vertex Pharmaceuticals": {
+        "id": 11,
+        "name": "Vertex Pharmaceuticals",
+        "ticker": "VRTX",
+        "industry": "Pharmaceuticals",
+        "market_cap": 20_000_000_000,
+        "employees": 5000,
+        "headquarters": "Boston, Massachusetts, USA",
+        "founded": 1989,
+        "ceo": "Dr. Stephen B. Hays",
+        "products": ["Kalydeco (Ivacaftor)", "Symdeko (Tezacaftor/ivacaftor)"],
+        "website": "https://www.vertexpharma.com/",
+        "description": "Vertex Pharmaceuticals is a biopharmaceutical company that develops treatments for rare genetic diseases."
     }
 }

@@ -8,6 +8,7 @@ sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 # Import external module functions
 from modules.company_search import search_menu
 from modules.genetics import search_engine as run_genetics_lab
+from modules.investment_center import run_investment_center
 from modules.protein_lab.lab_menu import run_protein_lab
 
 
@@ -40,33 +41,10 @@ def education_center():
             print(" Invalid choice. Please enter a number between 1 and 5.")
 
 
-def investment_center():
-    """Interactive loop for the Investment Center."""
-    while True:
-        print("\n========================================")
-        print("          INVESTMENT CENTER             ")
-        print("========================================")
-        print("1. Stock Comparison Tool (v0.6)")
-        print("2. P/E & Valuation Calculators (v0.6)")
-        print("3. Portfolio Tracker (v0.8)")
-        print("4. Back to Main Menu")
-        print("========================================")
-
-        choice = input("\nSelect an option (1-4): ").strip()
-
-        if choice in {"1", "2", "3"}:
-            print("\n[Feature coming in upcoming releases]")
-            input("Press Enter to continue...")
-        elif choice == "4":
-            break
-        else:
-            print(" Invalid choice. Please enter a number between 1 and 4.")
-
-
 def about_biovest():
     """Overview and mission statement for BioVest."""
     print("\n========================================")
-    print("           ABOUT BIOVEST v0.5           ")
+    print("           ABOUT BIOVEST v0.6           ")
     print("========================================")
     print("BioVest is a modular biotech equity research")
     print("and molecular biology educational platform.")
@@ -79,7 +57,7 @@ def main():
     """Main execution loop for BioVest."""
     while True:
         print("\n========================================")
-        print("          WELCOME TO BIOVEST v0.5       ")
+        print("          WELCOME TO BIOVEST v0.6       ")
         print("========================================")
         print("1.  Education Center")
         print("2.  Investment Center")
@@ -94,7 +72,7 @@ def main():
         if choice == "1":
             education_center()
         elif choice == "2":
-            investment_center()
+            run_investment_center()
         elif choice == "3":
             search_menu()
         elif choice == "4":
